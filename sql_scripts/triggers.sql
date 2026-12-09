@@ -1,8 +1,4 @@
--- Integrity triggers: a ticket's seat must always belong to the plane of its flight.
--- Safe to re-run (does not touch data). Run after schema.sql.
-
-
--- 1) A flight with sold tickets cannot be moved to another plane
+-- Да не можем да сложим нов самолет на полет с продадени билети
 CREATE OR REPLACE FUNCTION trg_flight_plane_locked()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -25,7 +21,7 @@ CREATE TRIGGER flight_plane_locked
 --------------------------------------------------------
 
 
--- 2) A seat that has been sold cannot be moved to another plane
+-- място, което е продадено не може да бъде преместено на друг самолет
 CREATE OR REPLACE FUNCTION trg_seat_plane_locked()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -48,8 +44,7 @@ CREATE TRIGGER seat_plane_locked
 --------------------------------------------------------
 
 
--- 3) A ticket's seat must be on the plane that operates the flight
---    (also covers tickets inserted outside sell_ticket, e.g. manually or from seed.sql)
+-- мястото да е на самолета който прави полета
 CREATE OR REPLACE FUNCTION trg_ticket_seat_matches_flight()
 RETURNS trigger
 LANGUAGE plpgsql

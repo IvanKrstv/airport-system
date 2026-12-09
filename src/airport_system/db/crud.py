@@ -1,14 +1,3 @@
-"""Универсален CRUD слой.
-
-SQL се сглобява само от описанието в tables.py (имена на таблици и колони, които
-пишем ние), а всички СТОЙНОСТИ винаги минават като параметри (%(име)s).
-Така потребителският вход никога не влиза в текста на заявката.
-
-Три таблици минават през съхранени процедури:
-  - passenger: добавяне и редакция -> sp_insert_update_passenger (с валидации)
-  - flight:    изтриване            -> sp_delete_flight
-  - ticket:    добавяне             -> sell_ticket (вика се от интерфейса)
-"""
 from airport_system.db import procedures
 from airport_system.db.connection import get_connection, query
 from airport_system.db.tables import TABLES, Table

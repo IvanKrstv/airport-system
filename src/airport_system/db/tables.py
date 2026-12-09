@@ -33,7 +33,9 @@ _FLIGHT_LABEL = (
 )
 
 _SEAT_LABEL = (
-    "{a}.seat_name || ' (' || "
+    "{a}.seat_name || ' – ' || "
+    "(SELECT sc.seat_class_name FROM seatclass sc WHERE sc.seat_class_id = {a}.seat_class_id)"
+    " || ' (' || "
     "(SELECT p.license_plate FROM plane p WHERE p.plane_id = {a}.plane_id) || ')'"
 )
 
