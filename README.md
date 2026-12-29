@@ -38,7 +38,7 @@ layer and a Streamlit UI on top make all of it usable without writing a line of 
 
 A walkthrough of the app: managing data, selling tickets with validation, and the reports.
 
-<!-- DEMO_VIDEO_URL -->
+https://github.com/user-attachments/assets/8d286151-db95-4064-9509-348c963b1acb
 
 ## ✨ Features
 
