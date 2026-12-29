@@ -219,3 +219,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 CLAUDE.md
+airportdb_export.sql
+.DS_Store
+Airport_System_Documentation_final.docx
+airport_system_demo.mp4

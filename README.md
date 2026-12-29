@@ -13,6 +13,7 @@ and explore revenue and occupancy reports — all from the browser.
 ![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9?style=for-the-badge&logo=uv&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
+[Demo](#-demo) •
 [Features](#-features) •
 [Database](#%EF%B8%8F-database-design) •
 [Getting started](#-getting-started) •
@@ -33,6 +34,12 @@ The heavy lifting lives **in the database itself** — stored procedures, a func
 a multi-table transaction with `COMMIT`/`ROLLBACK`, and triggers that guard data integrity. A thin Python
 layer and a Streamlit UI on top make all of it usable without writing a line of SQL.
 
+## 🎬 Demo
+
+A walkthrough of the app: managing data, selling tickets with validation, and the reports.
+
+<!-- DEMO_VIDEO_URL -->
+
 ## ✨ Features
 
 | | |
@@ -50,7 +57,7 @@ layer and a Streamlit UI on top make all of it usable without writing a line of 
 a passenger and the employee who sold it.
 
 <div align="center">
-  <img src="db_schema.png" alt="Database schema" width="850">
+  <img src="images/db_schema.png" alt="Database schema" width="850">
 </div>
 
 <details>
@@ -140,9 +147,18 @@ psql -d airport -f sql_scripts/seed.sql        # sample data
 
 > `procedures.sql` and `triggers.sql` are safe to re-run at any time.
 
+Optionally, explore the procedures and triggers directly in SQL with
+[`sql_scripts/demo_calls.sql`](sql_scripts/demo_calls.sql). Run it **block by block** in a SQL client, not as a
+whole script: many calls fail on purpose to show the validation. The `sell_ticket` section commits real
+data, which the cleanup section after it removes.
+
 ### 3. Configure the connection
 
-Create a `.env` file in the project root:
+Copy the example file and fill in your own values:
+
+```bash
+cp .env.example .env
+```
 
 ```env
 DB_NAME=airport
@@ -202,7 +218,9 @@ airport-system/
 │       ├── flights.py
 │       ├── revenue.py
 │       └── fleet.py
-├── db_schema.png
+├── images/
+│   └── db_schema.png       # database diagram
+├── .env.example            # template for the DB connection settings
 └── pyproject.toml
 ```
 
